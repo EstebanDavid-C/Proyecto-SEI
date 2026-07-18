@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: SEI
+  datasource:
+    url: ${SEI_DB_URL:jdbc:postgresql://localhost:5432/sei}
+    username: ${SEI_DB_USERNAME:sei}
+    password: ${SEI_DB_PASSWORD:sei-local}
+  flyway:
+    enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  thymeleaf:
+    cache: false
+
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: strict
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+info:
+  application:
+    name: SEI
+    description: Sistema de gestión contable
+
+sei:
+  security:
+    admin:
+      username: ${SEI_ADMIN_USERNAME:admin}
+      password: ${SEI_ADMIN_PASSWORD:ChangeMe-Local-Only!}

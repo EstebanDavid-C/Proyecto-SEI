@@ -1,0 +1,19 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${SEI_DB_NAME:-sei}
+      POSTGRES_USER: ${SEI_DB_USERNAME:-sei}
+      POSTGRES_PASSWORD: ${SEI_DB_PASSWORD:-sei-local}
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - sei-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  sei-postgres-data:
