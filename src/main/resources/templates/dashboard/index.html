@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Panel principal | SEI</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body class="app-page">
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-mark brand-mark-small">SEI</span>
+            <span>
+                <strong>SEI</strong>
+                <small>Gestión contable</small>
+            </span>
+        </div>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+            <a class="nav-link active" href="/dashboard" aria-current="page"><span>⌂</span> Resumen</a>
+            <a class="nav-link" href="#clientes"><span>◉</span> Clientes</a>
+            <a class="nav-link" href="#cuentas"><span>▤</span> Estados de cuenta</a>
+            <a class="nav-link" href="#tareas"><span>✓</span> Tareas</a>
+            <a class="nav-link" href="#ayuda"><span>?</span> Ayuda</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Sesión de</p>
+            <strong th:text="${username}">admin</strong>
+            <form method="post" th:action="@{/logout}">
+                <button class="button-link" type="submit">Cerrar sesión</button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="content-area">
+        <header class="topbar">
+            <button class="menu-button" type="button" data-sidebar-toggle aria-controls="sidebar" aria-expanded="false">
+                <span class="sr-only">Abrir menú</span>☰
+            </button>
+            <div>
+                <p class="topbar-date" data-current-date>Panel de trabajo</p>
+                <h1>Buenos días, <span th:text="${username}">admin</span></h1>
+            </div>
+            <span class="status-badge"><span></span> Sistema disponible</span>
+        </header>
+
+        <main class="dashboard-content">
+            <section class="hero-card">
+                <div>
+                    <p class="eyebrow">Vista general</p>
+                    <h2>Todo lo importante, a primera vista.</h2>
+                    <p>SEI está listo para comenzar a organizar tu operación contable.</p>
+                </div>
+                <button class="button button-primary" type="button" disabled>+ Nuevo cliente</button>
+            </section>
+
+            <section class="metric-grid" aria-label="Indicadores principales">
+                <article class="metric-card">
+                    <span class="metric-icon metric-blue">◉</span>
+                    <div><p>Clientes activos</p><strong>0</strong><small>Módulo por configurar</small></div>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-icon metric-amber">✓</span>
+                    <div><p>Tareas pendientes</p><strong>0</strong><small>Sin pendientes</small></div>
+                </article>
+                <article class="metric-card">
+                    <span class="metric-icon metric-green">▤</span>
+                    <div><p>Estados generados</p><strong>0</strong><small>Este mes</small></div>
+                </article>
+            </section>
+
+            <section class="dashboard-grid">
+                <article class="panel-card" id="tareas">
+                    <div class="panel-heading">
+                        <div><p class="eyebrow">Organización</p><h3>Próximas tareas</h3></div>
+                        <span class="tag">Hoy</span>
+                    </div>
+                    <div class="empty-state">
+                        <span aria-hidden="true">✓</span>
+                        <h4>Todo está al día</h4>
+                        <p>Las tareas y fechas importantes aparecerán aquí.</p>
+                    </div>
+                </article>
+
+                <article class="panel-card" id="ayuda">
+                    <div class="panel-heading"><div><p class="eyebrow">Acceso rápido</p><h3>¿Qué deseas hacer?</h3></div></div>
+                    <div class="quick-actions">
+                        <button type="button" disabled><span>＋</span><strong>Registrar cliente</strong><small>Crear un nuevo expediente</small></button>
+                        <button type="button" disabled><span>▤</span><strong>Generar estado</strong><small>Preparar un estado de cuenta</small></button>
+                        <button type="button" disabled><span>?</span><strong>Solicitar ayuda</strong><small>Consultar el centro de asistencia</small></button>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <footer class="app-footer">SEI · Sistema de gestión contable · <span data-current-year></span></footer>
+    </div>
+</div>
+</body>
+</html>
